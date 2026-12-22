@@ -14,7 +14,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const inline = s => esc(s)
   .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-  .replace(/\*(.+?)\*/g, "<em>$1</em>");
+  .replace(/\*(.+?)\*/g, "<em>$1</em>")
+  .replace(/!!(.+?)!!/g, '<span class="red">$1</span>');
 const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // ---------- read the writings ----------
@@ -91,6 +92,7 @@ function list(items, root) {
 }
 
 // Paragraphs are separated by a blank line. Lines starting with "> " are a quote.
+// A paragraph that is only ![caption](file.jpg) shows a picture from images/.
 function renderBody(blocks) {
   let html = "", quote = [];
   const flush = () => {
@@ -98,6 +100,13 @@ function renderBody(blocks) {
     quote = [];
   };
   for (const b of blocks) {
+    const img = b.match(/^!\[(.*?)\]\((.+?)\)$/);
+    if (img) {
+      flush();
+      if (!fs.existsSync(path.join(ROOT, "images", img[2]))) console.warn(`! images/${img[2]} not found`);
+      html += `<figure><img src="../images/${esc(img[2])}" alt="${esc(img[1])}" loading="lazy">${img[1] ? `<figcaption>${esc(img[1])}</figcaption>` : ""}</figure>\n`;
+      continue;
+    }
     if (b.startsWith(">")) quote.push(b.split("\n").map(l => l.replace(/^>\s?/, "")).join(" "));
     else { flush(); html += `<p>${inline(b.replace(/\n/g, " "))}</p>\n`; }
   }

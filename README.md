@@ -25,7 +25,8 @@ Second paragraph. Leave a blank line between paragraphs.
 
 - **category** picks the tab the writing goes under. A new category gets its own tab automatically.
 - **image** is optional. Put the picture in the `images/` folder and write its file name here. With no image, the writing gets a colored tile with its category on it.
-- You can use `*italic*` and `**bold**` inside a paragraph.
+- - Inside a paragraph you can use `*italic*`, `**bold**` and `!!red text!!`.
+- To put a picture inside a writing, upload it to `images/`, then write `![A short caption](the-file-name.jpg)` on its own line. Leave out the caption with `![](the-file-name.jpg)`.
 
 3. Save it (on GitHub: **Commit changes**). The site updates in about a minute.
 

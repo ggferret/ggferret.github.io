@@ -64,6 +64,10 @@ main{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
 .body p{margin:0 0 1.15em}
 .body blockquote{margin:0 0 1.15em;padding:2px 0 2px 20px;border-left:3px solid var(--accent);font-style:italic}
 .body blockquote p:last-child{margin:0}
+.body figure{margin:0 0 1.4em}
+.body figure img{width:100%;border-radius:8px}
+.body figcaption{margin-top:8px;font:14px/1.4 "Figtree",sans-serif;color:var(--soft);text-align:center}
+.red{color:#c0392b}
 .copy{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:22px;border-top:1px solid var(--line)}
 button{font:700 15px "Figtree",sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--green);color:#fff;cursor:pointer}
 button:hover{background:var(--top)}
