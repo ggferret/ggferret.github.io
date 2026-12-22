@@ -1,0 +1,84 @@
+/* Colors: change these to restyle the whole site. */
+:root{
+  --top:#1e3d34;        /* top bar */
+  --top-ink:#f3efe6;
+  --accent:#d9734e;     /* tags, links, highlights */
+  --green:#2f6b57;      /* headings */
+  --bg:#f6f4ef;         /* page */
+  --card:#ffffff;
+  --ink:#1d2321;
+  --soft:#6a716d;
+  --line:#e4e0d6;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Figtree",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+img{display:block;max-width:100%}
+
+/* Top bar */
+.topbar{background:var(--top);color:var(--top-ink);position:sticky;top:0;z-index:5}
+.topbar .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:0 20px;min-height:60px}
+.brand{font-weight:800;font-size:19px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{display:flex;align-items:center;min-height:60px;padding:0 12px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.8;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{opacity:1}
+.tabs a[aria-current]{opacity:1;border-bottom-color:var(--accent)}
+
+main{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
+
+/* Profile card */
+.profile{display:flex;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.avatar{flex:none;width:104px;height:104px;border-radius:50%;object-fit:cover;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:36px;letter-spacing:.02em}
+.profile h1{margin:0;font-size:clamp(26px,4vw,34px);line-height:1.15}
+.profile p{margin:8px 0 0;color:var(--soft);font-size:17px}
+.socials{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.socials a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--green);text-decoration:none}
+.socials a:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.socials svg{width:17px;height:17px}
+
+/* List of writings */
+.section-title{margin:36px 0 0;padding-bottom:8px;border-bottom:2px solid var(--line);font-size:22px;color:var(--green)}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-bottom:1px solid var(--line)}
+.list a{display:flex;gap:20px;padding:20px 0;text-decoration:none}
+.thumb{flex:none;width:200px;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--green)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .ph{width:100%;height:100%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.tag{display:inline-block;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.list h2{margin:2px 0 4px;font-size:20px;line-height:1.3}
+.list a:hover h2{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.list p{margin:0;color:var(--soft);font-size:15px}
+.date{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
+.empty{color:var(--soft);padding:24px 0}
+
+/* A single writing */
+.reading{max-width:700px;margin:0 auto}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;font-size:15px;text-decoration:none;color:var(--soft)}
+.back:hover{color:var(--ink)}
+.reading h1{margin:4px 0 6px;font-size:clamp(30px,5vw,42px);line-height:1.12}
+.reading .date{margin:0 0 24px}
+.cover{border-radius:8px;margin:0 0 28px;width:100%}
+.body{font:19px/1.75 "Newsreader",Georgia,serif}
+.body p{margin:0 0 1.15em}
+.body blockquote{margin:0 0 1.15em;padding:2px 0 2px 20px;border-left:3px solid var(--accent);font-style:italic}
+.body blockquote p:last-child{margin:0}
+.copy{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:22px;border-top:1px solid var(--line)}
+button{font:700 15px "Figtree",sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--green);color:#fff;cursor:pointer}
+button:hover{background:var(--top)}
+.msg{font-size:14px;color:var(--soft)}
+
+footer{text-align:center;padding:28px 16px 40px;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+
+@media (max-width:640px){
+  .topbar .in{gap:12px;padding:0 12px}
+  .brand{font-size:16px}
+  .tabs a{padding:0 8px;font-size:13px}
+  .profile{flex-direction:column;text-align:center;padding:22px 18px}
+  .socials{justify-content:center}
+  .list a{gap:14px}
+  .thumb{width:110px}
+  .list h2{font-size:17px}
+  .list p{display:none}
+}
