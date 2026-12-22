@@ -12,6 +12,7 @@ My writing site. Each writing is a plain text file in `writings/`. When a change
 title: My Title
 date: 2026-12-21
 category: Faith
+blurb: One sentence that shows up in the list.
 image: my-photo.jpg
 ---
 
