@@ -141,6 +141,8 @@ fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, "writings"), { recursive: true });
 fs.copyFileSync(path.join(ROOT, "src/style.css"), path.join(DIST, "style.css"));
 fs.copyFileSync(path.join(ROOT, "src/copy.js"), path.join(DIST, "copy.js"));
+// CNAME holds the custom domain (nathanferrel.com) for GitHub Pages.
+if (fs.existsSync(path.join(ROOT, "CNAME"))) fs.copyFileSync(path.join(ROOT, "CNAME"), path.join(DIST, "CNAME"));
 if (fs.existsSync(path.join(ROOT, "images"))) fs.cpSync(path.join(ROOT, "images"), path.join(DIST, "images"), { recursive: true });
 
 const write = (file, html) => fs.writeFileSync(path.join(DIST, file), html);

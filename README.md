@@ -48,14 +48,18 @@ The colors are at the top of `src/style.css`.
 
 With Node installed, run `node build.js`, then open `dist/index.html` in a browser.
 
-## Putting it online (one time)
+## Putting it online
 
-In this repo on GitHub, go to **Settings → Pages**, and under **Source** choose **GitHub Actions**. The site is at https://ggferret.github.io/.
+The site is at https://nathanferrel.com. GitHub builds and publishes it by itself whenever a change lands on `main`. This works because **Settings → Pages → Source** is set to **GitHub Actions**.
 
-## Using nathanferrel.com
+## The nathanferrel.com domain
 
-After you buy the domain:
+The `CNAME` file holds the domain. To change the domain, edit that file and the **Custom domain** box in **Settings → Pages**.
+
+Setting it up the first time:
 
 1. In the repo, go to **Settings → Pages → Custom domain**, type `nathanferrel.com`, and save.
-2. Where you bought the domain, add the DNS records GitHub shows you. These are four `A` records pointing to GitHub's addresses, plus a `CNAME` record for `www`.
-3. Back in **Settings → Pages**, check **Enforce HTTPS** once it's available.
+2. Where you bought the domain, add these DNS records:
+   - Four `A` records for `@`, pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
+   - One `CNAME` record for `www`, pointing to `ggferret.github.io`
+3. DNS can take up to a day to update. Once GitHub's check passes, turn on **Enforce HTTPS** in **Settings → Pages**.
