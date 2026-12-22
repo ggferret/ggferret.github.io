@@ -19,4 +19,6 @@ I think there are two reasons we do this. One, like the lady, we don’t trust p
 
 The second is that we wait for the perfect moment. Kevin kept waiting to wear his rollerblades, and when he decided to wear them, they were no good. I think back on the jubilant, happy book of Ecclesiastes, in Ecclesiastes 11:4: “Farmers who wait for perfect weather never plant. If they watch every cloud, they never harvest.” (NLT) I owe this next part to an image below, but sometimes the perfect moment never comes. That’s because there are no perfect moments. There are just moments. Oftentimes, we use it as an excuse to not do something. When we wait for the perfect moment and it never comes, we just don’t wear the rollerblades.
 
+![There’s no such thing as a perfect moment. Image from Bloom.](no-perfect-moment.jpg)
+
 My challenge to you: don’t wait for anybody, and don’t wait for someone to affirm something in you. Just use your God-given gifts and don’t look back. When you decide to open up the box and use your heart, it will change your life. The good thing is, the power of the Holy Spirit and the promise of Christ will never go bad. So take that chance and you won’t regret it.
