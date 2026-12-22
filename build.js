@@ -88,7 +88,7 @@ function thumb(p, root) {
 
 function list(items, root) {
   if (!items.length) return `<p class="empty">Nothing here yet.</p>`;
-  return `<ul class="list">\n${items.map(p => `<li><a href="${root}writings/${p.slug}.html">${thumb(p, root)}<div>${p.category ? `<span class="tag">${esc(p.category)}</span>` : ""}<h2>${esc(p.title)}</h2>${p.blurb ? `<p>${esc(p.blurb)}</p>` : ""}<span class="date">${esc(prettyDate(p.date))}</span></div></a></li>`).join("\n")}\n</ul>`;
+  return `<ul class="list">\n${items.map(p => `<li><a href="${root}writings/${p.slug}.html">${thumb(p, root)}<div>${p.category ? `<span class="tag">${esc(p.category)}</span>` : ""}<h2>${esc(p.title)}</h2><span class="date">${esc(prettyDate(p.date))}</span></div></a></li>`).join("\n")}\n</ul>`;
 }
 
 // Paragraphs are separated by a blank line. Lines starting with "> " are a quote.
@@ -170,7 +170,7 @@ for (const t of tabs) {
 
 for (const p of posts) {
   write(`writings/${p.slug}.html`, page({
-    title: `${p.title} — ${site.name}`, description: p.blurb || p.title, root: "../", current: p.category,
+    title: `${p.title} — ${site.name}`, description: p.title, root: "../", current: p.category,
     content: `<div class="reading">
 <a class="back" href="../index.html">← All writings</a>
 ${p.category ? `<div><a class="tag" href="../${slugify(p.category)}.html" style="text-decoration:none">${esc(p.category)}</a></div>` : ""}

@@ -2,7 +2,6 @@
 title: The Longer You Wait
 date: 2026-12-22
 category: Faith
-blurb: Home Alone 2, Kevin’s rollerblades, the parable of the talents, and why we can’t keep our hearts in a box.
 ---
 
 It was Christmas Eve Eve Eve Eve, and I was in my room with my friend over the phone, watching Home Alone 2. I have seen Home Alone 1 many times, but this was only the second time I had fully watched Home Alone 2. It feels less comedic and more story based. The funny parts are still funny, but there are also some really good messages.
