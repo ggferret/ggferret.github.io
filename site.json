@@ -1,8 +1,13 @@
 {
   "name": "Nathan Ferrel",
+  "url": "https://nathanferrel.com",
   "bio": "I have been enjoying writing. I am going to take different things I learn and write them here.",
   "photo": "",
-  "tabs": ["Faith", "Life"],
+  "preview": "preview-home.png",
+  "tabs": [
+    "Faith",
+    "Life"
+  ],
   "socials": {
     "instagram": "",
     "x": "",

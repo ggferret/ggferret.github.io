@@ -2,6 +2,7 @@
 title: The Longer You Wait
 date: 2026-12-22
 category: Faith
+preview: preview-the-longer-you-wait.png
 blurb: Home Alone 2, Matthew 25, and not waiting around.
 ---
 

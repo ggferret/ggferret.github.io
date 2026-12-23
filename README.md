@@ -14,6 +14,7 @@ date: 2026-12-21
 category: Faith
 blurb: One sentence that shows up in the list.
 image: my-photo.jpg
+preview: my-preview.png
 ---
 
 First paragraph.
@@ -24,6 +25,7 @@ Second paragraph. Leave a blank line between paragraphs.
 ```
 
 - **category** picks the tab the writing goes under. A new category gets its own tab automatically.
+- **preview** is optional. It's the big picture that shows when you post the link on X, iMessage and other apps. Make it 1200 × 630 pixels, put it in `images/`, and write its file name here. With no preview, the writing's **image** is used, and if there's no image either, the site's preview from `site.json` is used.
 - **image** is optional. Put the picture in the `images/` folder and write its file name here. With no image, the writing gets a colored tile with its category on it.
 - - Inside a paragraph you can use `*italic*`, `**bold**` and `!!red text!!`.
 - To put a picture inside a writing, upload it to `images/`, then write `![A short caption](the-file-name.jpg)` on its own line. Leave out the caption with `![](the-file-name.jpg)`.
@@ -38,6 +40,8 @@ Everything about you is in `site.json`:
 
 - **bio**: the line under your name
 - **photo**: put a picture of yourself in `images/` and write its file name here, like `"photo": "me.jpg"`. With no photo, your initials show.
+- **preview**: the big picture that shows when you post a link to the home page or a tab (1200 × 630 pixels, in `images/`)
+- **url**: the site's address, used for the link previews
 - **tabs**: the tabs in the top bar, in order
 - **socials**: your username for each one, like `"instagram": "nathanferrel"`. Empty ones are hidden.
 

@@ -30,6 +30,10 @@ function parse(file) {
     if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
   }
   for (const key of ["title", "date"]) if (!meta[key]) throw new Error(`${name} is missing "${key}"`);
+  if (meta.preview && !fs.existsSync(path.join(ROOT, "images", meta.preview))) {
+    console.warn(`! ${name}: images/${meta.preview} not found, using the site's preview image instead`);
+    meta.preview = "";
+  }
   if (meta.image && !fs.existsSync(path.join(ROOT, "images", meta.image))) {
     console.warn(`! ${name}: images/${meta.image} not found, using a color tile instead`);
     meta.image = "";
@@ -114,7 +118,32 @@ function renderBody(blocks) {
   return html;
 }
 
-function page({ title, description, root, current, content, scripts = "" }) {
+// Full web address of a page or image, like https://nathanferrel.com/writings/x.html
+const siteUrl = (site.url || "").replace(/\/$/, "");
+const fullUrl = rel => `${siteUrl}/${rel}`;
+
+// Tags that make a big preview card when a link is posted on X, iMessage, Facebook and others.
+function shareTags({ title, description, url, image, type }) {
+  if (!siteUrl) return "";
+  const img = image ? fullUrl(`images/${image}`) : "";
+  const tags = [
+    ["property", "og:site_name", site.name],
+    ["property", "og:type", type],
+    ["property", "og:title", title],
+    ["property", "og:description", description],
+    ["property", "og:url", url],
+    img && ["property", "og:image", img],
+    img && ["property", "og:image:width", "1200"],
+    img && ["property", "og:image:height", "630"],
+    ["name", "twitter:card", img ? "summary_large_image" : "summary"],
+    ["name", "twitter:title", title],
+    ["name", "twitter:description", description],
+    img && ["name", "twitter:image", img],
+  ].filter(Boolean);
+  return `<link rel="canonical" href="${esc(url)}">\n` + tags.map(([attr, key, val]) => `<meta ${attr}="${key}" content="${esc(val)}">`).join("\n");
+}
+
+function page({ title, description, root, current, content, scripts = "", share = "" }) {
   const nav = [["Home", "index.html"], ...tabs.map(t => [t, `${slugify(t)}.html`])]
     .map(([label, href]) => `<a href="${root}${href}"${label === current ? ` aria-current="page"` : ""}>${esc(label)}</a>`).join("");
   const [first, ...rest] = site.name.split(" ");
@@ -125,6 +154,7 @@ function page({ title, description, root, current, content, scripts = "" }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+${share}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
@@ -158,12 +188,14 @@ const write = (file, html) => fs.writeFileSync(path.join(DIST, file), html);
 
 write("index.html", page({
   title: `${site.name} — Writings`, description: site.bio, root: "", current: "Home",
+  share: shareTags({ title: `${site.name} — Writings`, description: site.bio, url: fullUrl(""), image: site.preview, type: "website" }),
   content: `${profile("")}\n<h2 class="section-title">Latest from ${esc(site.name)}</h2>\n${list(posts, "")}`,
 }));
 
 for (const t of tabs) {
   write(`${slugify(t)}.html`, page({
     title: `${t} — ${site.name}`, description: site.bio, root: "", current: t,
+    share: shareTags({ title: `${t} — ${site.name}`, description: site.bio, url: fullUrl(`${slugify(t)}.html`), image: site.preview, type: "website" }),
     content: `${profile("")}\n<h2 class="section-title">${esc(t)}</h2>\n${list(posts.filter(p => p.category === t), "")}`,
   }));
 }
@@ -171,6 +203,7 @@ for (const t of tabs) {
 for (const p of posts) {
   write(`writings/${p.slug}.html`, page({
     title: `${p.title} — ${site.name}`, description: p.blurb || p.title, root: "../", current: p.category,
+    share: shareTags({ title: p.title, description: p.blurb || p.title, url: fullUrl(`writings/${p.slug}.html`), image: p.preview || p.image || site.preview, type: "article" }),
     content: `<div class="reading">
 <a class="back" href="../index.html">← All writings</a>
 ${p.category ? `<div><a class="tag" href="../${slugify(p.category)}.html" style="text-decoration:none">${esc(p.category)}</a></div>` : ""}
