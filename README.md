@@ -45,6 +45,10 @@ Everything about you is in `site.json`:
 - **tabs**: the tabs in the top bar, in order
 - **socials**: your username for each one, like `"instagram": "nathanferrel"`. Empty ones are hidden.
 
+## Imposter game
+
+The party game lives in `src/imposter/` and goes online at `/imposter/`. To add or change words, edit `src/imposter/words.js`. Each one is written `Secret Word:hint`, with a comma and a space between them.
+
 ## Colors
 
 The colors are at the top of `src/style.css`.

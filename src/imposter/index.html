@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Imposter word game</title>
+<meta name="claude:search" content="A pass-the-phone party game for 3 to 12 people sitting in a circle. Everyone sees the same secret word except the imposter, players give one-word clues clockwise around the table, then vote. Over 500 words in 13 categories, shown as colorful characters seated around a yellow round table. Also called Imposter, Word Imposter, Undercover or Spyfall-style game.">
+<meta name="description" content="Everyone gets the word except the imposter. Pass one phone around the circle, give clues, and find out who's faking.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Titan+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Imposter</h1><button id="quit" class="quiet" type="button" hidden>End round</button></header>
+<main>
+  <section id="stage" aria-label="The table">
+    <div id="table"></div>
+    <div id="seats"></div>
+    <div id="mid"><div id="say" aria-live="polite"></div><div id="count"><button id="less" type="button" aria-label="Remove a player">−</button><button id="more" type="button" aria-label="Add a player">+</button></div></div>
+  </section>
+  <div id="acts"></div>
+  <section id="setup">
+    <p class="tip">Seat everyone in the order you're really sitting. Tap a player to name them, drag them to move seats.</p>
+    <div class="opts">
+      <fieldset id="imps"><legend>Imposters</legend><div class="seg"></div></fieldset>
+      <fieldset id="laps"><legend>Laps of clues</legend><div class="seg"></div></fieldset>
+      <fieldset id="see"><legend>The imposter sees</legend><div class="seg"></div></fieldset>
+    </div>
+    <fieldset id="cats"><legend>Categories</legend><div class="chips"></div><button id="all" class="quiet" type="button"></button></fieldset>
+    <h2>How to play</h2>
+    <ol>
+      <li>Pass the phone around the circle. Everyone looks at their card in secret. The imposter doesn't get the word.</li>
+      <li>Go clockwise. Each player says one word that connects to the secret word. Too obvious and the imposter figures it out. Too weird and you look guilty.</li>
+      <li>Vote someone out. If you catch the imposter, they get one last guess at the word to steal the win.</li>
+    </ol>
+    <p class="tip">Group wins: 1 point each. Imposter wins: 2 points. <button id="clear" class="quiet" type="button" hidden>Clear scores</button></p>
+  </section>
+</main>
+
+<dialog id="card" aria-labelledby="who"><p id="who"></p><p id="lead"></p><p id="word"></p><p id="extra"></p><button id="hide" class="go" type="button"></button></dialog>
+
+<dialog id="edit" aria-label="Edit player"><form method="dialog">
+  <label for="name">Player name</label>
+  <input id="name" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+  <div class="row"><button id="back" type="button">Move back a seat</button><button id="fwd" type="button">Move up a seat</button></div>
+  <button class="go" type="submit">Done</button>
+  <button id="drop" class="quiet" type="button">Remove player</button>
+</form></dialog>
+<script src="words.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
